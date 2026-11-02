@@ -106,6 +106,24 @@ public class Greedy {
 
 	}
 
+	// Given an array of intervals where intervals[i] = [starti, endi], merge all overlapping intervals, and return an array of the non-overlapping intervals that cover all the intervals in the input.
+	public int[][] mergeIntervals(int[][] intervals) {
+		// combine all overlapping intervals
+		Arrays.sort(intervals, Comparator.comparingDouble((o) -> o[0])); // sort by start time
+		ArrayList<int[]> result = new ArrayList<>();
+		result.add(intervals[0]);
+
+		for(int i=1; i<intervals.length; i++) {
+		
+			if(intervals[i][0] <= result.getLast()[1]) {
+				result.getLast()[1] = Math.max(result.getLast()[1], intervals[i][1]);
+			} else {
+				result.add(intervals[i]);
+			}
+		}
+
+        return result.toArray(new int[0][2]);
+    }
 
 	public static void main(String[] args) {
 		int values[] = {60, 100, 120};
